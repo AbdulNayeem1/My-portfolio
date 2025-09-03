@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Nayeem | Resume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #64ffda;
+            --accent2: #8892b0;
+            --accent3: #ccd6f6;
+            --gradient: linear-gradient(135deg, #4a00e0, #8e2de2);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary);
+            color: var(--accent3);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 25, 47, 0.9);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            transform: translateZ(0);
+        }
+
+        header.scrolled {
+            padding: 1rem 5%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--accent3);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Resume Page Styles */
+        .resume-container {
+            max-width: 1000px;
+            margin: 120px auto 50px;
+            padding: 2rem;
+            background: var(--secondary);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .resume-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .resume-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--accent3), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .resume-header p {
+            color: var(--accent2);
+            font-size: 1.2rem;
+        }
+
+        .resume-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .resume-section {
+            margin-bottom: 2rem;
+        }
+
+        .resume-section h2 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.3);
+        }
+
+        .resume-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .resume-item h3 {
+            color: var(--accent3);
+            margin-bottom: 0.3rem;
+        }
+
+        .resume-item .date {
+            color: var(--accent2);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-item p {
+            color: var(--accent2);
+            font-size: 0.95rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .cv-viewer {
+            background: var(--primary);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .cv-viewer h2 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .view-cv-btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(142, 45, 226, 0.4);
+        }
+
+        .view-cv-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(142, 45, 226, 0.6);
+        }
+
+        /* CV Modal Styles */
+        .cv-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow: auto;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 800px;
+            margin: 5% auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: var(--accent);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .close-modal:hover {
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .cv-image {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--accent);
+        }
+
+        .download-cv {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(142, 45, 226, 0.4);
+        }
+
+        .download-cv:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(142, 45, 226, 0.6);
+        }
+
+        /* Background Animation */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(100, 255, 218, 0.1);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) translateX(50px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) translateX(0) rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .resume-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .resume-container {
+                margin-top: 100px;
+                padding: 1.5rem;
+            }
+            
+            .resume-header h1 {
+                font-size: 2rem;
+            }
+            
+            .cv-image {
+                max-height: 70vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .resume-container {
+                padding: 1rem;
+            }
+            
+            .cv-image {
+                max-height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="logo">AN</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="resume.html" style="color: var(--accent);">My Resume</a>
+        </nav>
+    </header>
+
+    <!-- Background Animation -->
+    <div class="animated-bg" id="animatedBg"></div>
+
+    <!-- Resume Content -->
+    <div class="resume-container">
+        <div class="resume-header">
+            <h1>Abdul Nayeem</h1>
+            <p>Full Stack Developer | Electronics & Communication Engineer</p>
+        </div>
+        
+        <div class="resume-content">
+            <div class="left-column">
+                <div class="resume-section">
+                    <h2>Education</h2>
+                    <div class="resume-item">
+                        <h3>B.Tech in Electronics & Communication Engineering</h3>
+                        <div class="date">2023 - 2026 (July)</div>
+                        <p>Aliah University, Kolkata</p>
+                        <p>Pursuing</p>
+                    </div>
+                    <div class="resume-item">
+                        <h3>Diploma in Electronics & Communication Engineering</h3>
+                        <div class="date">2020 - 2023</div>
+                        <p>Jangipur Government Polytechnic</p>
+                        <p>Percentage: 75.5%</p>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2>Work Experience</h2>
+                    <div class="resume-item">
+                        <h3>Data Management Intern</h3>
+                        <div class="date">Sept 2024 - April 2025</div>
+                        <p>IIMI Pvt. Ltd.</p>
+                        <p>Managed sub-conductor data systems </p>
+                        <h3>[Web development Internship]</h3>
+                        <p> [Vaidsys Technologies] frontend solutions for internal tools.</p>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2>Projects</h2>
+                    <div class="resume-item">
+                        <h3>Water Saving Alarm System</h3>
+                        <p>Hardware solution to prevent water wastage using Arduino and ultrasonic sensors.</p>
+                    </div>
+                    <div class="resume-item">
+                        <h3>E-Commerce Website</h3>
+                        <p>Developed responsive e-commerce frontend using HTML, CSS, and JavaScript.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-column">
+                <div class="resume-section">
+                    <h2>Technical Skills</h2>
+                    <div class="skills-list">
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Vlsi</span>
+                        <span class="skill-tag">AI Prompt</span>
+                        <span class="skill-tag">Ms Office</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Responsive Design</span>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2>Soft Skills</h2>
+                    <div class="skills-list">
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Teamwork</span>
+                        <span class="skill-tag">Time Management</span>
+                        <span class="skill-tag">Adaptability</span>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2>Certifications</h2>
+                    <div class="resume-item">
+                        <h3>Frontend Web Development</h3>
+                        <p>Coursera | 2025</p>
+                    </div>
+                    <div class="resume-item">
+                        <h3>Data
+                            Science course.</h3>
+                        <p>cisco Academy| 2025</p>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2>Contact</h2>
+                    <div class="resume-item">
+                        <p><i class="fas fa-envelope"></i> nayeem29112003@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +91 9382411266</p>
+                        <p><i class="fab fa-linkedin"></i> linkedin.com/in/abdul-nayeem-802a592a3</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cv-viewer">
+            <h2>Access My Curriculum Vitae</h2>
+            <button id="viewCvBtn" class="view-cv-btn">
+                <i class="fas fa-eye"></i> View My CV
+            </button>
+        </div>
+    </div>
+
+    <!-- CV Modal -->
+    <div id="cvModal" class="cv-modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img src="my cv 2025_page-0001.jpg" 
+                 alt="Abdul Nayeem's Curriculum Vitae" 
+                 class="cv-image">
+            <a href="my cv 2025_page-0001.jpg" 
+               download="Abdul_Nayeem_CV.jpg" 
+               class="download-cv">
+                <i class="fas fa-download"></i> Download CV
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Background animation
+        function createBackgroundAnimation() {
+            const bg = document.getElementById('animatedBg');
+            const elementCount = 15;
+            
+            for (let i = 0; i < elementCount; i++) {
+                const element = document.createElement('div');
+                element.classList.add('bg-element');
+                
+                // Random properties
+                const size = Math.random() * 100 + 20;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const opacity = Math.random() * 0.1 + 0.05;
+                const animationDuration = Math.random() * 30 + 20;
+                const animationDelay = Math.random() * 5;
+                
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.left = `${posX}%`;
+                element.style.top = `${posY}%`;
+                element.style.opacity = opacity;
+                element.style.animationDuration = `${animationDuration}s`;
+                element.style.animationDelay = `${animationDelay}s`;
+                
+                bg.appendChild(element);
+            }
+        }
+
+        // CV Modal Functionality
+        const modal = document.getElementById('cvModal');
+        const viewBtn = document.getElementById('viewCvBtn');
+        const closeBtn = document.querySelector('.close-modal');
+        
+        viewBtn.addEventListener('click', function() {
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modal.style.display === 'block') {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Initialize background animation
+        createBackgroundAnimation();
+    </script>
+</body>
+</html>
